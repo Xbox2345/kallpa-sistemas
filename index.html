@@ -64,7 +64,14 @@ a{color:inherit}
 .hero p.lead{font-size:19px;color:var(--soft);max-width:34ch;margin:18px 0 28px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px;padding:0;list-style:none}
-.chips li{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.chips button{font:600 14px Figtree,system-ui,sans-serif;color:var(--ink);padding:8px 14px;min-height:40px;border-radius:999px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:background .2s,color .2s}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hint{font-size:14px;color:var(--soft);margin:22px 0 0}
+.mid{background:color-mix(in srgb,var(--amber) 22%,transparent);color:#9a6a00}
+.screen.swap{animation:swap .35s ease}
+@keyframes swap{from{opacity:.3;transform:translateY(6px)}}
 .screen{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -30px rgba(10,20,40,.45);overflow:hidden}
 .bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
@@ -92,16 +99,13 @@ a{color:inherit}
         <a class="btn wa" href="https://wa.me/51912625059?text=Hola%2C%20quiero%20una%20demo%20gratis" target="_blank" rel="noopener">Pide tu demo gratis</a>
         <a class="btn ghost" href="#servicios">Ver servicios</a>
       </div>
-      <ul class="chips"><li>Ferreterías</li><li>Bodegas</li><li>Gimnasios</li><li>Colegios</li><li>Clínicas</li><li>Empresas</li></ul>
+      <p class="hint">Toca un negocio y mira cómo quedaría tu sistema:</p>
+      <div class="chips" id="chips" role="group" aria-label="Ejemplos por tipo de negocio"></div>
     </div>
     <div>
-      <div class="screen" role="img" aria-label="Ejemplo de pantalla de un sistema de ventas con ventas del día, productos y alertas de stock">
-        <div class="bar"><i></i><i></i><i></i><b>Ferretería · Resumen de hoy</b></div>
-        <div class="kpis">
-          <div class="kpi" style="--c:var(--green)"><span>Ventas del día</span><strong>S/ 2,480</strong></div>
-          <div class="kpi" style="--c:var(--blue)"><span>Ventas realizadas</span><strong>37</strong></div>
-          <div class="kpi" style="--c:var(--amber)"><span>Por cobrar</span><strong>S/ 640</strong></div>
-        </div>
+      <div class="screen" id="screen" role="img" aria-label="Ejemplo de pantalla de un sistema de ventas con ventas del día, productos y alertas de stock">
+        <div class="bar"><i></i><i></i><i></i><b id="stitle">Ferretería · Resumen de hoy</b></div>
+        <div class="kpis" id="kpis"></div>
         <div class="rows" id="rows"></div>
       </div>
       <p class="note">Pantalla de ejemplo con datos ficticios.</p>
@@ -203,8 +207,28 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 
 <script>
 {
-const rows=[["Cemento Sol 42.5 kg","48 und","ok","En stock"],["Fierro corrugado 1/2\"","6 und","low","Stock bajo"],["Pintura látex blanco 4 L","22 und","ok","En stock"],["Tubo PVC 4\" x 3 m","3 und","low","Stock bajo"]];
-document.getElementById('rows').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><span class="n">${r[1]}</span><em class="${r[2]}">${r[3]}</em></div>`).join('');
+const demos={
+ ferreteria:{n:"Ferreterías",t:"Ferretería · Resumen de hoy",k:[["Ventas del día","S/ 2,480"],["Ventas realizadas","37"],["Por cobrar","S/ 640"]],r:[["Cemento Sol 42.5 kg","48 und","ok","En stock"],["Fierro corrugado 1/2\"","6 und","low","Stock bajo"],["Pintura látex blanco 4 L","22 und","ok","En stock"],["Tubo PVC 4\" x 3 m","3 und","low","Stock bajo"]]},
+ bodega:{n:"Bodegas",t:"Bodega · Resumen de hoy",k:[["Ventas del día","S/ 860"],["Ventas realizadas","112"],["Fiado","S/ 210"]],r:[["Arroz extra 5 kg","24 und","ok","En stock"],["Aceite vegetal 1 L","4 und","low","Stock bajo"],["Leche evaporada 400 g","60 und","ok","En stock"],["Azúcar rubia 1 kg","3 und","low","Stock bajo"]]},
+ gimnasio:{n:"Gimnasios",t:"Gimnasio · Resumen de hoy",k:[["Ingresos del día","S/ 1,150"],["Asistencias","86"],["Cuotas vencidas","9"]],r:[["Carlos R. · Plan mensual","Hasta 28/12","ok","Al día"],["María T. · Plan mensual","Vence en 2 días","mid","Por vencer"],["Jorge P. · Plan trimestral","Hasta 15/02","ok","Al día"],["Lucía M. · Plan mensual","Venció 01/12","low","Vencido"]]},
+ colegio:{n:"Colegios",t:"Colegio · Pensiones de diciembre",k:[["Pensiones cobradas","S/ 24,200"],["Alumnos","320"],["Por cobrar","S/ 3,150"]],r:[["1.º A Primaria","28 alumnos","ok","Al día"],["3.º B Primaria","6 con deuda","low","Con deuda"],["5.º Secundaria","30 alumnos","ok","Al día"],["2.º A Secundaria","4 con deuda","low","Con deuda"]]},
+ clinica:{n:"Clínicas",t:"Clínica · Citas de hoy",k:[["Citas del día","42"],["Ingresos del día","S/ 3,680"],["En espera","5"]],r:[["Medicina general","09:00","ok","Atendido"],["Pediatría","10:30","mid","En espera"],["Odontología","11:15","ok","Atendido"],["Laboratorio","12:00","mid","Pendiente"]]},
+ empresa:{n:"Empresas",t:"Empresa · Trámite documentario",k:[["Expedientes del mes","128"],["En trámite","23"],["Atendidos hoy","15"]],r:[["Exp. 0458 · Solicitud","Logística","ok","Atendido"],["Exp. 0459 · Reclamo","Gerencia","mid","En proceso"],["Exp. 0460 · Informe técnico","Proyectos","ok","Atendido"],["Exp. 0461 · Pago a proveedor","Contabilidad","low","Observado"]]}
+};
+const kc=["var(--green)","var(--blue)","var(--amber)"];
+const chips=document.getElementById('chips'),scr=document.getElementById('screen');
+chips.innerHTML=Object.keys(demos).map(id=>`<button type="button" data-id="${id}" aria-pressed="false">${demos[id].n}</button>`).join('');
+function show(id){
+ const d=demos[id];
+ document.getElementById('stitle').textContent=d.t;
+ document.getElementById('kpis').innerHTML=d.k.map((k,i)=>`<div class="kpi" style="--c:${kc[i]}"><span>${k[0]}</span><strong>${k[1]}</strong></div>`).join('');
+ document.getElementById('rows').innerHTML=d.r.map(r=>`<div class="row"><span>${r[0]}</span><span class="n">${r[1]}</span><em class="${r[2]}">${r[3]}</em></div>`).join('');
+ for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.id===id);
+ scr.setAttribute('aria-label','Ejemplo de pantalla del sistema para '+d.n.toLowerCase());
+ scr.classList.remove('swap');void scr.offsetWidth;scr.classList.add('swap');
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)});
+show('ferreteria');
 
 const svc=[
  ["var(--red)","01","Sistemas a medida","Programas que ordenan el día a día de tu negocio.",["Sistemas de ventas y punto de venta","Control de inventario y kardex","Alertas de stock mínimo","Clientes, deudas y cuentas por cobrar","Trámite documentario y expedientes","Sistemas para gimnasios, colegios y clínicas"]],
