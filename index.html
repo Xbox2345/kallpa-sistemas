@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kallpa Sistemas</title>
+<meta name="description" content="Sistemas de ventas, inventario, apps, páginas web y apoyo contable para negocios de todo el Perú.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro, cercano y serio, como un buen técnico de confianza.
+   IDEA: un mapa de metro: cada servicio es una línea que llega a tu negocio.
+   PICTURE: la pantalla real de un sistema de ventas, grande, junto al titular.
+   COLOUR and TYPE: blanco, negro y líneas roja, azul, ámbar y verde; Figtree 800 + Figtree.
+   LAYOUT: una línea gruesa con curvas a 45 grados une todas las secciones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--soft:light-dark(#5a6270,#9aa3b2);--card:light-dark(#f4f6f9,#171b22);--line:light-dark(#e3e7ee,#262c36);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.wa{background:var(--green);color:#fff}
+.btn.ghost{border:2px solid var(--ink)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:500;font-size:15px}
+.nav a{text-decoration:none;color:var(--soft)}.nav a:hover{color:var(--ink)}
+@media(max-width:760px){.nav{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--ink)"/><path d="M8 24 L14 18 L14 10 M14 18 L20 18 L26 12" stroke="var(--amber)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="18" r="3" fill="#fff"/></svg>
+      Kallpa Sistemas
+    </a>
+    <nav class="nav">
+      <a href="#servicios">Servicios</a>
+      <a href="#como">Cómo trabajamos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn wa" href="https://wa.me/51912625059?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20sistemas" target="_blank" rel="noopener">Escríbenos</a>
+  </div>
+</header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px)}
+.hero p.lead{font-size:19px;color:var(--soft);max-width:34ch;margin:18px 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px;padding:0;list-style:none}
+.chips li{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.screen{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -30px rgba(10,20,40,.45);overflow:hidden}
+.bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.bar b{margin-left:10px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px}
+.kpi{background:var(--bg);border-radius:12px;padding:12px;border-top:4px solid var(--c)}
+.kpi span{display:block;font-size:13px;color:var(--soft)}
+.kpi strong{font-size:clamp(18px,2.2vw,24px);white-space:nowrap}
+.rows{padding:0 16px 16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;background:var(--bg);border-radius:10px;margin-top:8px;font-size:15px}
+.row em{font-style:normal;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.ok{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
+.low{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.row .n{font-weight:700;white-space:nowrap;text-align:right}
+.note{font-size:13px;color:var(--soft);margin:10px 4px 0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero p.lead{max-width:none}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{grid-column:span 2}}
+</style>
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Deja el cuaderno. Controla tu negocio desde el celular.</h1>
+      <p class="lead">Creamos sistemas de ventas, inventario, apps y páginas web para negocios de todo el Perú. Te atendemos de forma remota, con soporte directo por WhatsApp.</p>
+      <div class="cta">
+        <a class="btn wa" href="https://wa.me/51912625059?text=Hola%2C%20quiero%20una%20demo%20gratis" target="_blank" rel="noopener">Pide tu demo gratis</a>
+        <a class="btn ghost" href="#servicios">Ver servicios</a>
+      </div>
+      <ul class="chips"><li>Ferreterías</li><li>Bodegas</li><li>Gimnasios</li><li>Colegios</li><li>Clínicas</li><li>Empresas</li></ul>
+    </div>
+    <div>
+      <div class="screen" role="img" aria-label="Ejemplo de pantalla de un sistema de ventas con ventas del día, productos y alertas de stock">
+        <div class="bar"><i></i><i></i><i></i><b>Ferretería · Resumen de hoy</b></div>
+        <div class="kpis">
+          <div class="kpi" style="--c:var(--green)"><span>Ventas del día</span><strong>S/ 2,480</strong></div>
+          <div class="kpi" style="--c:var(--blue)"><span>Ventas realizadas</span><strong>37</strong></div>
+          <div class="kpi" style="--c:var(--amber)"><span>Por cobrar</span><strong>S/ 640</strong></div>
+        </div>
+        <div class="rows" id="rows"></div>
+      </div>
+      <p class="note">Pantalla de ejemplo con datos ficticios.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.svc-head p{color:var(--soft);max-width:46ch;margin:0}
+.metro{position:relative;display:grid;gap:22px}
+.metro::before{content:"";position:absolute;left:23px;top:20px;bottom:20px;width:8px;border-radius:8px;background:linear-gradient(var(--red) 0 25%,var(--blue) 25% 50%,var(--amber) 50% 75%,var(--green) 75%)}
+.stop{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr);gap:18px}
+.dot{width:54px;height:54px;border-radius:50%;background:var(--bg);border:8px solid var(--c);display:grid;place-items:center;font-weight:800;font-size:15px;z-index:1}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.box h3{font-size:24px;margin-bottom:6px}
+.box p{margin:0 0 12px;color:var(--soft)}
+.box ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 20px}
+.box li{position:relative;padding-left:18px;font-size:16px}
+.box li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+</style>
+<section class="band" id="servicios">
+  <div class="wrap">
+    <div class="svc-head">
+      <h2>Todo lo que tu negocio necesita, en un solo lugar</h2>
+      <p>Unimos programación y contabilidad: entendemos tus números y los convertimos en un sistema fácil de usar.</p>
+    </div>
+    <div class="metro" id="metro"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px;counter-reset:s}
+.step{border-top:8px solid var(--c);padding-top:16px}
+.step h3{font-size:21px;margin-bottom:6px}
+.step p{margin:0;color:var(--soft);font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+#como{background:var(--card)}
+</style>
+<section class="band" id="como">
+  <div class="wrap">
+    <h2>Así trabajamos contigo</h2>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.about p{color:var(--soft);margin:16px 0 0}
+.facts{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.facts li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border:1px solid var(--line);border-radius:14px}
+.facts li::before{content:"";width:12px;height:12px;border-radius:50%;margin-top:.45em;background:var(--c)}
+.facts b{display:block}
+.facts span{color:var(--soft);font-size:15px}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="nosotros">
+  <div class="wrap">
+    <div>
+      <h2>Hecho en Cajamarca, para todo el Perú</h2>
+      <p>Kallpa Sistemas nace de una idea simple: que cualquier negocio, grande o pequeño, pueda saber cuánto vende, cuánto le queda y cuánto le deben sin perder horas en cuadernos.</p>
+      <p>Detrás está Diego Burgos, desarrollador de software titulado en SENATI y estudiante de Contabilidad, con experiencia creando sistemas web de trámite documentario y de predios para empresas, y dando soporte técnico en el sector público.</p>
+    </div>
+    <ul class="facts">
+      <li style="--c:var(--red)"><div><b>Atención 100% remota</b><span>Instalamos, capacitamos y damos soporte sin que salgas de tu negocio.</span></div></li>
+      <li style="--c:var(--blue)"><div><b>Sistemas a tu medida</b><span>Nada de programas genéricos: se adapta a cómo trabajas tú.</span></div></li>
+      <li style="--c:var(--amber)"><div><b>Precios para negocios peruanos</b><span>Pagos accesibles y planes mensuales con soporte incluido.</span></div></li>
+      <li style="--c:var(--green)"><div><b>Trato directo</b><span>Hablas con quien programa tu sistema, por WhatsApp, sin intermediarios.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{opacity:.8;margin:14px 0 0;max-width:46ch}
+.cbox{display:grid;gap:14px}
+.cbox a.btn{justify-content:center}
+.cbox .mail{display:block;text-align:center;font-size:16px;opacity:.85}
+.contact .btn.ghost{border-color:var(--bg)}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center;border-top:1px solid var(--line)}
+</style>
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>Cuéntanos de tu negocio y te mostramos cómo quedaría tu sistema</h2>
+      <p>La demo es gratis y sin compromiso. Respondemos por WhatsApp de lunes a sábado.</p>
+    </div>
+    <div class="cbox">
+      <a class="btn wa" href="https://wa.me/51912625059?text=Hola%2C%20quiero%20una%20demo%20gratis" target="_blank" rel="noopener">WhatsApp: 912 625 059</a>
+      <a class="btn ghost" href="mailto:burgosdiego091@gmail.com">Escríbenos un correo</a>
+      <span class="mail">burgosdiego091@gmail.com</span>
+    </div>
+  </div>
+</section>
+<footer>Kallpa Sistemas · Cajamarca, Perú · Atención remota a todo el país</footer>
+
+<script>
+{
+const rows=[["Cemento Sol 42.5 kg","48 und","ok","En stock"],["Fierro corrugado 1/2\"","6 und","low","Stock bajo"],["Pintura látex blanco 4 L","22 und","ok","En stock"],["Tubo PVC 4\" x 3 m","3 und","low","Stock bajo"]];
+document.getElementById('rows').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><span class="n">${r[1]}</span><em class="${r[2]}">${r[3]}</em></div>`).join('');
+
+const svc=[
+ ["var(--red)","01","Sistemas a medida","Programas que ordenan el día a día de tu negocio.",["Sistemas de ventas y punto de venta","Control de inventario y kardex","Alertas de stock mínimo","Clientes, deudas y cuentas por cobrar","Trámite documentario y expedientes","Sistemas para gimnasios, colegios y clínicas"]],
+ ["var(--blue)","02","Apps y páginas web","Tu negocio presente en el celular y en internet.",["Aplicaciones para celulares Android","Páginas web para empresas y negocios","Tiendas online y catálogos","Pedidos directos por WhatsApp"]],
+ ["var(--amber)","03","Apoyo contable y Excel","Tus números claros, sin dolores de cabeza.",["Registro de compras y ventas","Libros diario, mayor y balance de comprobación","Plantillas de control de caja, gastos y planillas","Reportes de ganancias y gastos mensuales"]],
+ ["var(--green)","04","Soporte técnico","Tus equipos funcionando cuando más los necesitas.",["Mantenimiento de computadoras","Instalación y configuración de redes","Instalación de programas","Asistencia remota"]]
+];
+document.getElementById('metro').innerHTML=svc.map(s=>`<div class="stop" style="--c:${s[0]}"><div class="dot">${s[1]}</div><div class="box"><h3>${s[2]}</h3><p>${s[3]}</p><ul>${s[4].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+const steps=[["var(--red)","Conversamos","Nos cuentas por WhatsApp cómo funciona tu negocio y qué te gustaría mejorar."],["var(--blue)","Te mostramos una demo","Ves cómo quedaría tu sistema antes de pagar nada."],["var(--amber)","Lo instalamos","Configuramos todo con tus productos y te enseñamos a usarlo paso a paso."],["var(--green)","Te acompañamos","Soporte por WhatsApp y mejoras cuando tu negocio lo necesite."]];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step" style="--c:${s[0]}"><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
